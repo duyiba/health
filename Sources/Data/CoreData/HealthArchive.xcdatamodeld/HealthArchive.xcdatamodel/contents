@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22225" systemVersion="23F79" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="CDMedicalRecord" representedClassName="CDMedicalRecord">
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="doctorConclusion" optional="YES" attributeType="String"/>
+        <attribute name="examinationDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="examinationType" optional="YES" attributeType="String"/>
+        <attribute name="familyMemberID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="hospitalName" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="originalImagePaths" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/>
+        <attribute name="structuredData" optional="YES" attributeType="Binary"/>
+        <attribute name="tags" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/>
+        <attribute name="updatedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="indicators" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDLabIndicator" inverseName="record" inverseEntity="CDLabIndicator"/>
+        <relationship name="familyMember" optional="YES" toMany="NO" deletionRule="Nullify" destinationEntity="CDFamilyMember" inverseName="medicalRecords" inverseEntity="CDFamilyMember"/>
+    </entity>
+    <entity name="CDHealthMetric" representedClassName="CDHealthMetric">
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="metadata" optional="YES" attributeType="Binary"/>
+        <attribute name="metricType" optional="NO" attributeType="String"/>
+        <attribute name="source" optional="NO" attributeType="String"/>
+        <attribute name="unit" optional="NO" attributeType="String"/>
+        <attribute name="value" optional="NO" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="CDBodyState" representedClassName="CDBodyState">
+        <attribute name="contributingFactors" optional="YES" attributeType="Binary"/>
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="level" optional="NO" attributeType="Integer 16" defaultValueString="3" usesScalarValueType="YES"/>
+        <attribute name="stateType" optional="NO" attributeType="String"/>
+        <attribute name="summary" optional="YES" attributeType="String"/>
+        <attribute name="trend" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="CDLabIndicator" representedClassName="CDLabIndicator">
+        <attribute name="category" optional="YES" attributeType="String"/>
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="isAbnormal" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="recordID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="referenceRange" optional="YES" attributeType="String"/>
+        <attribute name="unit" optional="YES" attributeType="String"/>
+        <attribute name="value" optional="NO" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <relationship name="record" optional="YES" toMany="NO" deletionRule="Nullify" destinationEntity="CDMedicalRecord" inverseName="indicators" inverseEntity="CDMedicalRecord"/>
+    </entity>
+    <entity name="CDUserProfile" representedClassName="CDUserProfile">
+        <attribute name="allergies" optional="YES" attributeType="Binary"/>
+        <attribute name="biologicalSex" optional="YES" attributeType="String"/>
+        <attribute name="bloodType" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="height" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="medicalHistory" optional="YES" attributeType="Binary"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="weight" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="CDSymptomLog" representedClassName="CDSymptomLog">
+        <attribute name="content" optional="NO" attributeType="String"/>
+        <attribute name="date" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="severityLevel" optional="NO" attributeType="Integer 16" defaultValueString="3" usesScalarValueType="YES"/>
+        <attribute name="tags" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/>
+    </entity>
+    <entity name="CDFamilyMember" representedClassName="CDFamilyMember">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String"/>
+        <attribute name="relationship" optional="NO" attributeType="String"/>
+        <attribute name="dateOfBirth" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="gender" optional="YES" attributeType="String"/>
+        <attribute name="idCardNumber" optional="YES" attributeType="String"/>
+        <attribute name="socialSecurityNumber" optional="YES" attributeType="String"/>
+        <attribute name="phoneNumber" optional="YES" attributeType="String"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="medicalHistory" optional="YES" attributeType="Binary"/>
+        <attribute name="allergies" optional="YES" attributeType="Binary"/>
+        <attribute name="bloodType" optional="YES" attributeType="String"/>
+        <attribute name="idCardFrontPhotoPath" optional="YES" attributeType="String"/>
+        <attribute name="idCardBackPhotoPath" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="medicalRecords" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="CDMedicalRecord" inverseName="familyMember" inverseEntity="CDMedicalRecord"/>
+    </entity>
+    <entity name="CDHealthEvent" representedClassName="CDHealthEventMO">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="eventType" optional="NO" attributeType="String"/>
+        <attribute name="eventTitle" optional="NO" attributeType="String"/>
+        <attribute name="summary" optional="NO" attributeType="String"/>
+        <attribute name="eventDate" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="tags" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/>
+        <attribute name="familyMemberID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="hospital" optional="YES" attributeType="String"/>
+        <attribute name="department" optional="YES" attributeType="String"/>
+        <attribute name="checkupType" optional="YES" attributeType="String"/>
+        <attribute name="resultSummary" optional="YES" attributeType="String"/>
+        <attribute name="medication" optional="YES" attributeType="String"/>
+        <attribute name="bodyFeeling" optional="YES" attributeType="String"/>
+        <attribute name="doctorAdvice" optional="YES" attributeType="String"/>
+        <attribute name="attachmentIDs" optional="YES" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="updatedAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="CDAttachment" representedClassName="CDAttachmentMO">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="attachmentType" optional="NO" attributeType="String"/>
+        <attribute name="fileName" optional="NO" attributeType="String"/>
+        <attribute name="filePath" optional="NO" attributeType="String"/>
+        <attribute name="thumbnailPath" optional="YES" attributeType="String"/>
+        <attribute name="ocrText" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="NO" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="CDMedicationRecord" representedClassName="CDMedicationRecordMO">
+        <attribute name="id" optional="NO" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="medicationName" optional="NO" attributeType="String"/>
+        <attribute name="dosage" optional="YES" attributeType="String"/>
+        <attribute name="frequency" optional="YES" attributeType="String"/>
+        <attribute name="startDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="endDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="YES" attributeType="String"/>
+        <attribute name="familyMemberID" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+</model>
